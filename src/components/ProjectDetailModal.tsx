@@ -184,7 +184,14 @@ export function ProjectDetailModal({ project, onClose }: { project: Project | nu
                 )}
                 {p.liveUrl && (
                   <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                    <ExternalLink className="h-4 w-4" /> {lang === "vi" ? "Xem trực tiếp" : "Live site"}
+                    <ExternalLink className="h-4 w-4" />{" "}
+                    {p.liveUrl.includes("youtube.com")
+                      ? lang === "vi"
+                        ? "Xem kênh YouTube"
+                        : "YouTube Channel"
+                      : lang === "vi"
+                        ? "Xem trực tiếp"
+                        : "Live site"}
                   </a>
                 )}
               </div>

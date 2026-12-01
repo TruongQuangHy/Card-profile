@@ -11,7 +11,7 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { ArrowRight, Check, Copy, Download, FileText, Github, Facebook, Instagram, MapPin, RotateCcw, QrCode } from "lucide-react";
+import { ArrowRight, Check, Copy, Download, FileText, Github, Facebook, Instagram, MapPin, RotateCcw, QrCode, Youtube } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { soundFx } from "@/lib/sound";
@@ -198,6 +198,15 @@ function IdCard() {
                     <Icon className="h-4 w-4" />
                   </a>
                 ))}
+                <a
+                  href="#youtube-channels"
+                  className="icon-btn h-9 w-9"
+                  aria-label={lang === "vi" ? "2 kênh YouTube đang xây dựng" : "2 YouTube channels"}
+                  title={lang === "vi" ? "2 kênh YouTube: Vẽ Chuyện Hoang Dã & CurioShift" : "YouTube: Vẽ Chuyện Hoang Dã & CurioShift"}
+                  tabIndex={flipped ? -1 : 0}
+                >
+                  <Youtube className="h-4 w-4" />
+                </a>
               </div>
               <span className="font-mono text-[11px] text-subtle">HUTECH · 2023</span>
             </div>

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play, Youtube } from "lucide-react";
 import { PORTFOLIO_DATA, Project } from "@/data/portfolioData";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { soundFx } from "@/lib/sound";
@@ -19,6 +19,7 @@ const FILTERS: { id: Filter; vi: string; en: string }[] = [
   { id: "mobile", vi: "Di động", en: "Mobile" },
   { id: "streaming", vi: "Streaming", en: "Streaming" },
   { id: "email_edm", vi: "HTML Email & EDM", en: "HTML Email & EDM" },
+  { id: "ai_media", vi: "AI & Video", en: "AI & Video" },
 ];
 
 function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
@@ -115,10 +116,96 @@ export function Projects() {
         title={lang === "vi" ? "Dự án" : "Projects"}
         lead={
           lang === "vi"
-            ? "Sản phẩm đang chạy thật: nhắn tin mã hóa, lưu trữ đám mây, cổng quản trị và hai ứng dụng cá nhân."
-            : "Products running in production: encrypted chat, cloud storage, admin portals and two personal apps."
+            ? "Sản phẩm đang chạy thật: nhắn tin mã hóa, lưu trữ đám mây, cổng quản trị, hai ứng dụng cá nhân và hai hệ thống sản xuất kênh YouTube AI."
+            : "Products running in production: encrypted chat, cloud storage, admin portals, two personal apps and two AI YouTube production studios."
         }
       />
+
+      <div id="youtube-channels" className="mb-12 scroll-mt-24">
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#ff0033]/15 text-[#ff3b5c]">
+              <Youtube className="h-4 w-4" />
+            </span>
+            <h3 className="font-display text-lg font-semibold tracking-tight text-fg">
+              {lang === "vi" ? "Kênh YouTube đang xây dựng" : "YouTube Channels in Progress"}
+            </h3>
+          </div>
+          <span className="font-mono text-xs text-muted">
+            {lang === "vi" ? "2 kênh · Tự động hóa bằng AI" : "2 channels · AI-powered"}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {PORTFOLIO_DATA.youtubeChannels.map((ch) => {
+            const relatedProject = PORTFOLIO_DATA.projects.find((p) => p.id === ch.projectId);
+            return (
+              <div
+                key={ch.id}
+                className="panel group relative flex flex-col justify-between overflow-hidden p-5 sm:p-6 transition-colors duration-300 hover:border-line-strong"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-line bg-surface-2">
+                        <Image src={ch.logo} alt={ch.name} fill sizes="48px" className="object-cover" />
+                      </div>
+                      <div className="min-w-0">
+                        <h4 className="truncate font-display text-lg font-semibold tracking-tight text-fg">
+                          {ch.name}
+                        </h4>
+                        <p className="truncate font-mono text-xs text-muted">
+                          {ch.handle} · {ch.language[lang]}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 rounded-full border border-line bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-fg-2">
+                      YouTube
+                    </span>
+                  </div>
+
+                  <p className="mt-3 text-sm font-medium text-accent">{ch.niche[lang]}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-fg-2">{ch.description[lang]}</p>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {ch.highlights[lang].map((item) => (
+                      <span key={item} className="chip">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-line pt-4">
+                  <a
+                    href={ch.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => soundFx.playClick()}
+                    className="btn btn-primary h-9 px-3.5 text-xs"
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                    {lang === "vi" ? "Xem kênh YouTube" : "Watch on YouTube"}
+                  </a>
+                  {relatedProject && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundFx.playClick();
+                        setActive(relatedProject);
+                      }}
+                      className="btn btn-ghost h-9 px-3.5 text-xs"
+                    >
+                      {lang === "vi" ? "Chi tiết hệ thống" : "Pipeline details"}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
 
       <LayoutGroup>
         <div role="tablist" aria-label={lang === "vi" ? "Lọc dự án" : "Filter projects"} className="mb-8 flex flex-wrap gap-1.5">

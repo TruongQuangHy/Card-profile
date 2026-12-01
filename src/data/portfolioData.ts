@@ -5,7 +5,7 @@ export interface Project {
     en: string;
     vi: string;
   };
-  category: "all" | "enterprise" | "realtime_ai" | "mobile" | "streaming" | "email_edm";
+  category: "all" | "enterprise" | "realtime_ai" | "mobile" | "streaming" | "email_edm" | "ai_media";
   categoryLabel: {
     en: string;
     vi: string;
@@ -108,6 +108,33 @@ export interface SkillCategory {
   }[];
 }
 
+export interface YouTubeChannel {
+  id: string;
+  name: string;
+  handle: string;
+  url: string;
+  repoUrl: string;
+  projectId: string;
+  logo: string;
+  banner: string;
+  language: {
+    en: string;
+    vi: string;
+  };
+  niche: {
+    en: string;
+    vi: string;
+  };
+  description: {
+    en: string;
+    vi: string;
+  };
+  highlights: {
+    en: string[];
+    vi: string[];
+  };
+}
+
 export const PORTFOLIO_DATA: {
   personal: {
     name: string;
@@ -131,6 +158,7 @@ export const PORTFOLIO_DATA: {
     status: { en: string; vi: string };
     bio: { en: string; vi: string };
   };
+  youtubeChannels: YouTubeChannel[];
   education: Education;
   metrics: {
     value: string;
@@ -175,6 +203,54 @@ export const PORTFOLIO_DATA: {
       vi: "Kỹ sư phần mềm năng động với hơn 3 năm kinh nghiệm thực chiến phát triển các ứng dụng web và di động hiệu năng cao, sẵn sàng phục vụ sản xuất. Chuyên sâu các kiến trúc Front-End hiện đại (Vue 3/Nuxt 3, React 19/Next.js 16, Vite, Feature-Sliced Design, Nx Monorepo) kết hợp năng lực Full-Stack mạnh mẽ (Node.js, NestJS/Fastify, Prisma, PostgreSQL, Redis, BullMQ) và ứng dụng di động React Native. Đã trực tiếp xây dựng và bàn giao các hệ thống nhắn tin mã hóa thời gian thực, nền tảng lưu trữ đám mây băng thông cao, cổng quản trị doanh nghiệp tích hợp Web3 và trợ lý nấu ăn AI bằng giọng nói.",
     },
   },
+  youtubeChannels: [
+    {
+      id: "ve-chuyen-hoang-da",
+      name: "Vẽ Chuyện Hoang Dã",
+      handle: "Wild Tales Sketch",
+      url: "https://www.youtube.com/channel/UCMX7XBHXoiq_kWIUo73n1Vw",
+      repoUrl: "https://github.com/hytruong-dev/wildlife-comic-studio",
+      projectId: "wildlife-comic-studio",
+      logo: "/images/ve-chuyen-hoang-da-logo.png",
+      banner: "/images/ve-chuyen-hoang-da-screen.png",
+      language: { en: "Vietnamese", vi: "Tiếng Việt" },
+      niche: {
+        en: "Hand-Drawn Wildlife Stories & Mega Documentaries",
+        vi: "Kể chuyện động vật kỳ lạ & Mega-Documentary",
+      },
+      description: {
+        en: "Vietnamese YouTube channel combining Gemini AI hand-drawn comic illustrations, local OmniVoice narration, and word-synced Python/FFmpeg rendering for 8.5+ min episodes, Shorts, and 60–80 min Mega compilations.",
+        vi: "Kênh YouTube tiếng Việt kết hợp tranh vẽ tay AI (Gemini), giọng kể hài hước bằng VoiceStudio/OmniVoice chạy cục bộ và pipeline dựng video khớp từng từ cho tập dài ≥ 8:30, Shorts và bản Mega 60–80 phút.",
+      },
+      highlights: {
+        en: ["30+ Episodes & Mega Compilations", "100% Local TTS & Word-Sync", "Automated SEO & Scheduling"],
+        vi: ["30+ Tập & Mega 60–80 phút", "VoiceStudio cục bộ & Word-Sync", "Tự động SEO & Lịch đăng"],
+      },
+    },
+    {
+      id: "curioshift",
+      name: "CurioShift",
+      handle: "@CurioShiftMind",
+      url: "https://www.youtube.com/@CurioShiftMind",
+      repoUrl: "https://github.com/hytruong-dev/kebab-case",
+      projectId: "brain-explainer-studio",
+      logo: "/images/curioshift-logo.png",
+      banner: "/images/curioshift-screen.jpg",
+      language: { en: "English (US/UK)", vi: "Tiếng Anh (Quốc tế)" },
+      niche: {
+        en: "Animated Psychology & Neuroscience Explainers",
+        vi: "Hoạt hình giải thích Tâm lý học & Não bộ",
+      },
+      description: {
+        en: "International animated explainer channel powered by a Video-as-Code studio in Remotion 4.0 (React 19 + TypeScript), Gemini AI visual generation, Kokoro TTS, and broadcast -14.0 LUFS audio mastering.",
+        vi: "Kênh YouTube thị trường quốc tế vận hành trên hệ thống Video-as-Code bằng Remotion 4.0 (React 19 + TypeScript), sinh tài nguyên AI đồng bộ qua Gemini, lồng tiếng Kokoro TTS và master âm thanh chuẩn -14.0 LUFS.",
+      },
+      highlights: {
+        en: ["Season 1: 6 Episodes + 6 Shorts", "1080p 60fps Remotion 4.0", "-14.0 LUFS Broadcast Audio"],
+        vi: ["Season 1: 6 Tập + 6 Shorts", "1080p 60fps Remotion 4.0", "Âm thanh chuẩn -14.0 LUFS"],
+      },
+    },
+  ],
   education: {
     school: {
       en: "Ho Chi Minh City University of Technology (HUTECH)",
@@ -197,7 +273,7 @@ export const PORTFOLIO_DATA: {
       label: { en: "Engineering Experience", vi: "Năm Kinh Nghiệm Thực Chiến" },
     },
     {
-      value: "8+",
+      value: "10+",
       suffix: "Projects",
       label: { en: "Enterprise & Flagship Apps", vi: "Dự Án Sản Xuất Lớn" },
     },
@@ -853,6 +929,162 @@ export const PORTFOLIO_DATA: {
           "Cơ chế kéo thả sắp xếp lại các phần tử CV linh hoạt",
           "Quy trình xuất PDF trực tiếp trên client không tốn tài nguyên server",
           "Bố cục CSS chuẩn hóa khổ giấy in A4",
+        ],
+      },
+    },
+    {
+      id: "wildlife-comic-studio",
+      title: "Wildlife Comic Studio — Vẽ Chuyện Hoang Dã",
+      tagline: {
+        en: "End-to-end automated YouTube production studio for 'Vẽ Chuyện Hoang Dã' (Wild Tales Sketch): Gemini hand-drawn illustrations, local VoiceStudio/OmniVoice narration, word-synced Python/FFmpeg rendering & 60–80 min Mega compilations.",
+        vi: "Xưởng sản xuất video tự động cho kênh YouTube 'Vẽ Chuyện Hoang Dã': tranh vẽ tay AI (Gemini), giọng kể hài cục bộ VoiceStudio/OmniVoice, render khớp từng từ bằng Python + FFmpeg & ghép Mega 60–80 phút.",
+      },
+      category: "ai_media",
+      categoryLabel: { en: "AI & Video", vi: "AI & Video" },
+      featured: true,
+      image: "/images/ve-chuyen-hoang-da-screen.png",
+      imageFit: "cover",
+      logo: "/images/ve-chuyen-hoang-da-logo.png",
+      liveUrl: "https://www.youtube.com/channel/UCMX7XBHXoiq_kWIUo73n1Vw",
+      githubUrl: "https://github.com/hytruong-dev/wildlife-comic-studio",
+      role: {
+        en: "Creator & Pipeline Architect",
+        vi: "Nhà Sáng Lập & Kiến Trúc Sư Pipeline",
+      },
+      period: "11/2026 - Present",
+      clientOrOrg: "YouTube · Vẽ Chuyện Hoang Dã",
+      teamSize: 1,
+      stats: [
+        { label: { en: "Published Output", vi: "Sản lượng đã xuất bản" }, value: "30+ Episodes" },
+        { label: { en: "TTS & Rendering", vi: "Giọng đọc & Render" }, value: "100% Local AI" },
+        { label: { en: "Mega Compilations", vi: "Bản tổng hợp Mega" }, value: "60–80 min" },
+      ],
+      description: {
+        en: "Automated video-production factory powering the Vietnamese YouTube channel 'Vẽ Chuyện Hoang Dã' (Wild Tales Sketch). Orchestrates script linting, local multi-persona VoiceStudio/OmniVoice TTS, word-level alignment, batch Gemini hand-drawn comic image generation via Playwright, long-form (8.5+ min) & Shorts (9:16) Python/FFmpeg rendering, automated QA, SEO packaging, and 10-episode Mega-Documentary assembly.",
+        vi: "Hệ thống xưởng sản xuất video tự động hóa hoàn toàn cho kênh YouTube 'Vẽ Chuyện Hoang Dã' (Wild Tales Sketch). Vận hành trọn vẹn từ kiểm tra kịch bản, sinh giọng kể đa nhân vật cục bộ bằng VoiceStudio/OmniVoice, căn chỉnh từng chữ, tạo ảnh vẽ tay Gemini hàng loạt qua Playwright, dựng video dài (≥ 8:30) và Shorts (9:16) bằng Python + FFmpeg, kiểm định QA, đóng gói SEO đến ghép Mega-Documentary 10 tập dài 60–80 phút.",
+      },
+      challenges: {
+        en: [
+          "Synchronizing hand-drawn comic panels, camera pans, and dynamic stickers precisely to spoken words in Vietnamese without manual timeline editing.",
+          "Eliminating API bottlenecks and maintaining consistent humorous multi-persona voice acting across 30+ episodes locally.",
+          "Assembling 60–80 minute Mega compilations from 10 published episodes with seamless chapter bridges, Whisper word-level silence trimming, and accurate YouTube timestamps.",
+        ],
+        vi: [
+          "Đồng bộ chính xác từng khung tranh vẽ tay, chuyển động camera và sticker theo từng từ thoại tiếng Việt mà không cần cắt dựng thủ công.",
+          "Loại bỏ phụ thuộc API ngoài và giữ đồng nhất chất giọng hài hước đa nhân vật qua hơn 30 tập phim ngay trên máy cục bộ.",
+          "Ghép các bản Mega tổng hợp 60–80 phút từ 10 tập đã đăng với cầu nối mượt mà, cắt khoảng lặng bằng Whisper và xuất mốc chapters chuẩn xác.",
+        ],
+      },
+      solutions: {
+        en: [
+          "Built a modular CLI pipeline (`pipeline.py`) covering init, lint, TTS, word-level alignment (`long_words_fixed.json`), spec generation, rendering, QA (`audit_beats.py`, `hum_probe.py`), and SEO output.",
+          "Integrated local VoiceStudio/OmniVoice with 6 moods, 9 cameos, and 8 voice personas plus voice-cache snapshotting across script edits.",
+          "Automated batch Gemini illustration generation (`gemini_gen.cjs`) via Playwright with watermark removal (`import_images.py`) and built `src/mega/assemble.py` for 10-episode Mega builds.",
+        ],
+        vi: [
+          "Xây dựng pipeline CLI mô-đun (`pipeline.py`) khép kín các bước: init, check/lint, TTS, căn chỉnh từng từ (`long_words_fixed.json`), xuất spec, render, QA (`audit_beats.py`, `hum_probe.py`) và đóng gói SEO.",
+          "Tích hợp VoiceStudio/OmniVoice cục bộ với 6 sắc thái, 9 cameo và 8 persona giọng cùng cơ chế cache giọng khi chỉnh sửa kịch bản.",
+          "Tự động hóa sinh tranh minh họa Gemini hàng loạt (`gemini_gen.cjs`) qua Playwright kèm khử watermark (`import_images.py`) và xây dựng `src/mega/assemble.py` ghép Mega 10 tập.",
+        ],
+      },
+      techStack: [
+        "Python",
+        "FFmpeg",
+        "OmniVoice / VoiceStudio",
+        "Gemini AI",
+        "Playwright",
+        "Whisper",
+        "Node.js",
+        "Remotion / Rough.js",
+      ],
+      architectureHighlights: {
+        en: [
+          "Single-command `pipeline.py` stage runner with strict beat/duration linting (`min 510s` for long-form)",
+          "Dual renderers: `longform_v2_renderer.py` (16:9) and `shorts_v4_renderer.py` (9:16) with automated QA gates",
+          "Self-evolving `.agent_memory/` tracking 68+ director taste rules (`TASTE-xx`) and technical lessons",
+        ],
+        vi: [
+          "Bộ điều phối `pipeline.py` theo từng giai đoạn với kiểm tra nhịp beat & thời lượng tối thiểu 510 giây",
+          "Hai bộ dựng song song: `longform_v2_renderer.py` (16:9) và `shorts_v4_renderer.py` (9:16) kèm cổng kiểm định QA tự động",
+          "Hệ thống `.agent_memory/` tự tiến hóa lưu giữ 68+ quy tắc gu đạo diễn (`TASTE-xx`) và bài học kỹ thuật",
+        ],
+      },
+    },
+    {
+      id: "brain-explainer-studio",
+      title: "Brain Explainer Studio — CurioShift",
+      tagline: {
+        en: "Video-as-Code animation studio (Remotion 4.0 × React 19 × Gemini AI × Kokoro TTS) producing 1080p 60fps international psychology & neuroscience explainers for CurioShift (@CurioShiftMind).",
+        vi: "Hệ thống Video-as-Code (Remotion 4.0 × React 19 × Gemini AI × Kokoro TTS) sản xuất video hoạt hình giải thích tâm lý học & não bộ 1080p 60fps chuẩn quốc tế cho kênh CurioShift (@CurioShiftMind).",
+      },
+      category: "ai_media",
+      categoryLabel: { en: "AI & Video", vi: "AI & Video" },
+      featured: true,
+      image: "/images/curioshift-screen.jpg",
+      imageFit: "cover",
+      logo: "/images/curioshift-logo.png",
+      liveUrl: "https://www.youtube.com/@CurioShiftMind",
+      githubUrl: "https://github.com/hytruong-dev/kebab-case",
+      role: {
+        en: "Creator & Video-as-Code Architect",
+        vi: "Nhà Sáng Lập & Kiến Trúc Sư Video-as-Code",
+      },
+      period: "11/2026 - Present",
+      clientOrOrg: "YouTube · CurioShift (@CurioShiftMind)",
+      teamSize: 1,
+      stats: [
+        { label: { en: "Season 1 Shipped", vi: "Season 1 hoàn thành" }, value: "6 Eps + 6 Shorts" },
+        { label: { en: "Render Output", vi: "Chất lượng kết xuất" }, value: "1080p @ 60fps" },
+        { label: { en: "Audio Mastering", vi: "Chuẩn âm thanh" }, value: "-14.0 LUFS" },
+      ],
+      description: {
+        en: "A complete Video-as-Code production studio powering CurioShift (@CurioShiftMind), an English-language psychology and neuroscience YouTube channel targeting US/UK audiences. Built on Remotion 4.0 (React 19 + TypeScript) with full-bleed vector stages, Gemini AI-generated mascots and props, Kokoro TTS narration, HyperFrames compositing, and automated broadcast audio mastering.",
+        vi: "Hệ thống Video-as-Code hoàn chỉnh vận hành kênh YouTube tiếng Anh CurioShift (@CurioShiftMind) hướng tới khán giả Mỹ/Anh về tâm lý học và khoa học não bộ. Xây dựng trên Remotion 4.0 (React 19 + TypeScript) với sân khấu vector full-bleed, nhân vật mascot & đạo cụ sinh bởi Gemini AI, giọng đọc Kokoro TTS, ghép lớp HyperFrames và master âm thanh chuẩn phát sóng.",
+      },
+      challenges: {
+        en: [
+          "Maintaining consistent visual polish across 60–72 animated beats per 10-minute episode at 60fps without static frames or layout clipping.",
+          "Achieving broadcast-grade YouTube loudness (-14.0 LUFS / -1.5 dBTP) with synthesized Kokoro TTS, ambient synth music, and synced SFX.",
+          "Preserving strict directorial aesthetics and avoiding repeated rendering pitfalls across rapid multi-episode production.",
+        ],
+        vi: [
+          "Giữ vững độ mượt thẩm mỹ qua 60–72 cảnh hoạt họa mỗi tập 10 phút ở 60fps mà không bị đứng hình hay cắt khung.",
+          "Đạt chuẩn âm lượng phát sóng YouTube (-14.0 LUFS / -1.5 dBTP) khi trộn giọng Kokoro TTS, nhạc nền ambient và hiệu ứng SFX.",
+          "Bảo toàn 100% tiêu chuẩn thẩm mỹ của đạo diễn và tránh lặp lại lỗi kỹ thuật khi sản xuất liên tục nhiều tập.",
+        ],
+      },
+      solutions: {
+        en: [
+          "Engineered reusable Remotion scene primitives (`Stage`, `GlassCard`, `BottomMascot`, `GroundShadow`) and a pre-render motion-check gate (`brain-motion-check`).",
+          "Built automated audio mastering & SRT subtitle alignment scripts (`scripts/brain/audio.mjs`, `srt.mjs`) plus 9:16 `BrainShort` funnel templates.",
+          "Created a self-evolving `.agent_memory/` system encoding 38+ director taste rules (`[TASTE-xx]`) and 43+ technical lessons (`[LESSON-xx]`).",
+        ],
+        vi: [
+          "Thiết kế bộ component Remotion tái sử dụng (`Stage`, `GlassCard`, `BottomMascot`, `GroundShadow`) và cổng kiểm tra chuyển động trước khi render (`brain-motion-check`).",
+          "Xây dựng script tự động trộn âm chuẩn -14.0 LUFS, xuất phụ đề SRT khớp từng khung hình (`audio.mjs`, `srt.mjs`) và template `BrainShort` 9:16 kéo traffic về video dài.",
+          "Xây dựng hệ thống bộ nhớ tự tiến hóa `.agent_memory/` lưu giữ 38+ quy tắc gu đạo diễn (`[TASTE-xx]`) và 43+ bài học kỹ thuật (`[LESSON-xx]`).",
+        ],
+      },
+      techStack: [
+        "Remotion 4.0",
+        "React 19",
+        "TypeScript",
+        "HyperFrames",
+        "Gemini AI",
+        "Kokoro TTS",
+        "FFmpeg",
+        "Node.js",
+      ],
+      architectureHighlights: {
+        en: [
+          "Full-bleed 1080p 60fps React/Remotion scenes with strict Gemini asset validation",
+          "Broadcast audio mastering pipeline targeting -14.0 LUFS / -1.5 dBTP with automatic QA verification",
+          "Modular 6-episode Season 1 + 9:16 Shorts funnel architecture ready for Mega-Documentary assembly",
+        ],
+        vi: [
+          "Hệ thống cảnh React/Remotion 1080p 60fps full-bleed với kiểm định tài nguyên Gemini nghiêm ngặt",
+          "Pipeline master âm thanh chuẩn -14.0 LUFS / -1.5 dBTP kèm cổng kiểm định QA tự động",
+          "Kiến trúc Season 1 gồm 6 tập dài + 6 Shorts phễu 9:16 sẵn sàng ghép bản tổng hợp Mega-Documentary",
         ],
       },
     },

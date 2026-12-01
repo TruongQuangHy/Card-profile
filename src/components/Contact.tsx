@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Check, Copy, Github, Mail, Phone, Send } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Github, Mail, Phone, Send, Youtube } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { soundFx } from "@/lib/sound";
@@ -80,6 +80,20 @@ export default function Contact() {
                 </a>
               </div>
             </li>
+            {PORTFOLIO_DATA.youtubeChannels.map((ch) => (
+              <li key={ch.id} className="flex items-center gap-4 py-5">
+                <Youtube className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[13px] text-muted">
+                    YouTube · {ch.language[lang]}
+                  </p>
+                  <a href={ch.url} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-1 text-[17px] font-medium text-fg hover:text-accent">
+                    {ch.name}
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                </div>
+              </li>
+            ))}
           </ul>
           <p className="mt-6 flex items-center gap-2.5 text-sm text-fg-2">
             <span className="relative flex h-2 w-2">

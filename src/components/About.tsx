@@ -55,8 +55,8 @@ export default function About() {
           </p>
           <p className="mt-6 max-w-[62ch] text-base sm:text-lg leading-relaxed text-fg-2">
             {lang === "vi"
-              ? "Hiện tôi là kỹ sư Front-End tại Nexsoft Technology, phụ trách TBChat Web, TB Cloud Drive và TB Admin. Ngoài giờ tôi tự xây và phát hành HyFlim, nền tảng xem phim HLS, cùng NOAN, trợ lý nấu ăn bằng giọng nói."
-              : "I'm currently a Front-End engineer at Nexsoft Technology, working on TBChat Web, TB Cloud Drive and TB Admin. On my own time I built and shipped HyFlim, an HLS streaming platform, and NOAN, a voice-guided cooking assistant."}
+              ? "Hiện tôi là kỹ sư Front-End tại Nexsoft Technology, phụ trách TBChat Web, TB Cloud Drive và TB Admin. Ngoài giờ tôi tự xây và phát hành HyFlim (nền tảng xem phim HLS), NOAN (trợ lý nấu ăn giọng nói) cùng hai xưởng sản xuất video AI cho kênh YouTube Vẽ Chuyện Hoang Dã và CurioShift."
+              : "I'm currently a Front-End engineer at Nexsoft Technology, working on TBChat Web, TB Cloud Drive and TB Admin. On my own time I built and shipped HyFlim (HLS streaming), NOAN (voice-guided cooking assistant), and two AI video-production studios powering my YouTube channels Vẽ Chuyện Hoang Dã and CurioShift."}
           </p>
         </Reveal>
 
