@@ -3,11 +3,12 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Play, Youtube } from "lucide-react";
-import { PORTFOLIO_DATA, Project } from "@/data/portfolioData";
+import { ArrowUpRight, ExternalLink, Play, X, Youtube } from "lucide-react";
+import { PORTFOLIO_DATA, Project, YouTubeChannel } from "@/data/portfolioData";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { soundFx } from "@/lib/sound";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Dialog } from "@/components/ui/Dialog";
 import { ProjectDetailModal } from "@/components/ProjectDetailModal";
 
 type Filter = Project["category"];
@@ -117,7 +118,7 @@ export function Projects() {
   const { lang } = usePortfolio();
   const [filter, setFilter] = useState<Filter>("all");
   const [active, setActive] = useState<Project | null>(null);
-  const [playingChannel, setPlayingChannel] = useState<string | null>(null);
+  const [videoModal, setVideoModal] = useState<{ channel: YouTubeChannel; video: LatestVideoInfo } | null>(null);
   const [latestVideos, setLatestVideos] = useState<Record<string, LatestVideoInfo>>(() => {
     const initial: Record<string, LatestVideoInfo> = {};
     PORTFOLIO_DATA.youtubeChannels.forEach((ch) => {
@@ -183,7 +184,6 @@ export function Projects() {
           {PORTFOLIO_DATA.youtubeChannels.map((ch) => {
             const relatedProject = PORTFOLIO_DATA.projects.find((p) => p.id === ch.projectId);
             const latest = latestVideos[ch.channelId] ?? ch.fallbackLatestVideo;
-            const isPlaying = playingChannel === ch.channelId;
             const publishedLabel = formatPublishedDate(latest.publishedAt, lang);
             return (
               <div
@@ -213,46 +213,34 @@ export function Projects() {
                   <p className="mt-3 text-sm font-medium text-accent">{ch.niche[lang]}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-fg-2">{ch.description[lang]}</p>
 
-                  {/* Latest YouTube Video Inline Player */}
-                  <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-surface-2">
-                    <div className="relative aspect-video w-full bg-black">
-                      {isPlaying ? (
-                        <iframe
-                          src={`https://www.youtube.com/embed/${latest.videoId}?autoplay=1&rel=0`}
-                          title={latest.title}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          allowFullScreen
-                          className="h-full w-full border-0"
-                        />
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            soundFx.playClick();
-                            setPlayingChannel(ch.channelId);
-                          }}
-                          className="group/vid relative block h-full w-full text-left"
-                          aria-label={`${lang === "vi" ? "Phát video mới nhất" : "Play latest video"}: ${latest.title}`}
-                        >
-                          <img
-                            src={`https://i.ytimg.com/vi/${latest.videoId}/hqdefault.jpg`}
-                            alt={latest.title}
-                            loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover/vid:scale-[1.03]"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#ff0033] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white shadow">
-                            <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                            {lang === "vi" ? "Video mới nhất" : "Latest video"}
-                          </span>
-                          <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#ff0033]/95 text-white shadow-lg transition-transform duration-300 group-hover/vid:scale-110">
-                            <Play className="ml-0.5 h-5 w-5 fill-current" />
-                          </span>
-                        </button>
-                      )}
+                  {/* Latest YouTube Long-Form Video Preview (opens popup modal) */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundFx.playClick();
+                      setVideoModal({ channel: ch, video: latest });
+                    }}
+                    className="group/vid mt-4 block w-full overflow-hidden rounded-2xl border border-line bg-surface-2 text-left transition-colors hover:border-line-strong"
+                    aria-label={`${lang === "vi" ? "Mở popup xem video mới nhất" : "Open latest video"}: ${latest.title}`}
+                  >
+                    <div className="relative aspect-video w-full overflow-hidden bg-black">
+                      <img
+                        src={`https://i.ytimg.com/vi/${latest.videoId}/hqdefault.jpg`}
+                        alt={latest.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover/vid:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#ff0033] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white shadow">
+                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                        {lang === "vi" ? "Video mới nhất" : "Latest video"}
+                      </span>
+                      <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#ff0033]/95 text-white shadow-lg transition-transform duration-300 group-hover/vid:scale-110">
+                        <Play className="ml-0.5 h-5 w-5 fill-current" />
+                      </span>
                     </div>
                     <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
-                      <p className="min-w-0 truncate text-xs font-medium text-fg" title={latest.title}>
+                      <p className="min-w-0 truncate text-xs font-medium text-fg group-hover/vid:text-accent transition-colors" title={latest.title}>
                         {latest.title}
                       </p>
                       {publishedLabel && (
@@ -261,7 +249,7 @@ export function Projects() {
                         </span>
                       )}
                     </div>
-                  </div>
+                  </button>
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {ch.highlights[lang].map((item) => (
@@ -345,6 +333,77 @@ export function Projects() {
       </LayoutGroup>
 
       <ProjectDetailModal project={active} onClose={() => setActive(null)} />
+
+      <Dialog
+        open={!!videoModal}
+        onClose={() => setVideoModal(null)}
+        labelledBy="yt-video-modal-title"
+        className="flex max-h-[92dvh] max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-line-strong bg-surface sm:rounded-3xl"
+      >
+        {videoModal && (
+          <>
+            <header className="flex items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-line-strong bg-surface-2">
+                  <Image
+                    src={videoModal.channel.logo}
+                    alt={videoModal.channel.name}
+                    fill
+                    sizes="36px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-mono text-[11px] text-muted">
+                    {videoModal.channel.name} · {videoModal.channel.handle}
+                  </p>
+                  <h3 id="yt-video-modal-title" className="truncate font-display text-base font-semibold text-fg sm:text-lg">
+                    {videoModal.video.title}
+                  </h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  soundFx.playClick();
+                  setVideoModal(null);
+                }}
+                className="icon-btn shrink-0"
+                aria-label={lang === "vi" ? "Đóng video" : "Close video"}
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </header>
+
+            <div className="bg-black">
+              <div className="relative aspect-video w-full">
+                <iframe
+                  src={`https://www.youtube.com/embed/${videoModal.video.videoId}?autoplay=1&rel=0`}
+                  title={videoModal.video.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  className="h-full w-full border-0"
+                />
+              </div>
+            </div>
+
+            <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3.5 sm:px-6">
+              <span className="font-mono text-xs text-muted">
+                {formatPublishedDate(videoModal.video.publishedAt, lang) || videoModal.channel.niche[lang]}
+              </span>
+              <a
+                href={`https://www.youtube.com/watch?v=${videoModal.video.videoId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary h-9 px-3.5 text-xs"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                {lang === "vi" ? "Mở trên YouTube" : "Watch on YouTube"}
+              </a>
+            </footer>
+          </>
+        )}
+      </Dialog>
     </section>
   );
 }

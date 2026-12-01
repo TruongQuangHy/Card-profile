@@ -221,9 +221,9 @@ export const PORTFOLIO_DATA: {
       logo: "/images/ve-chuyen-hoang-da-logo.jpg",
       banner: "/images/ve-chuyen-hoang-da-screen.png",
       fallbackLatestVideo: {
-        videoId: "j6swQ3B-yg0",
-        title: "Tại Sao Loài Chuột Xấu Xí Nhất Hành Tinh Không Bao Giờ Bị Ung Thư?! #độngvật #chuộtchũi",
-        publishedAt: "2026-12-01T04:30:09+00:00",
+        videoId: "sEECUAyj7Ac",
+        title: "Sinh Vật Sống Ở Mức 0% Oxy & Miễn Nhiễm Hoàn Toàn Ung Thư?! | Tập 32",
+        publishedAt: "2026-11-30T10:00:00+00:00",
       },
       language: { en: "Vietnamese", vi: "Tiếng Việt" },
       niche: {
@@ -250,9 +250,9 @@ export const PORTFOLIO_DATA: {
       logo: "/images/curioshift-logo.jpg",
       banner: "/images/curioshift-screen.jpg",
       fallbackLatestVideo: {
-        videoId: "nuY5dzPkSLI",
-        title: "24 Choices Made People Buy 10x Less Jam #shorts",
-        publishedAt: "2026-11-30T15:10:17+00:00",
+        videoId: "0V80K6gvOAY",
+        title: "Analysis Paralysis: Why Too Many Goals Freeze Your Brain",
+        publishedAt: "2026-11-30T14:00:00+00:00",
       },
       language: { en: "English (US/UK)", vi: "Tiếng Anh (Quốc tế)" },
       niche: {

@@ -21,25 +21,35 @@ function decodeXml(str: string): string {
     .replace(/&#39;/g, "'");
 }
 
-function parseLatestEntry(xml: string, channelId: string): LatestVideo | null {
-  const entryMatch = xml.match(/<entry>([\s\S]*?)<\/entry>/);
-  if (!entryMatch) return null;
+function parseLatestLongVideo(xml: string, channelId: string): LatestVideo | null {
+  const entries = xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g);
 
-  const entry = entryMatch[1];
-  const videoId = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1]?.trim();
-  const title = entry.match(/<title>([^<]+)<\/title>/)?.[1]?.trim();
-  const publishedAt = entry.match(/<published>([^<]+)<\/published>/)?.[1]?.trim() ?? "";
+  for (const match of entries) {
+    const entry = match[1];
+    const href = entry.match(/<link[^>]+rel="alternate"[^>]+href="([^"]+)"/)?.[1]?.trim() ?? "";
+    const videoId = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1]?.trim();
+    const rawTitle = entry.match(/<title>([^<]+)<\/title>/)?.[1]?.trim();
+    const publishedAt = entry.match(/<published>([^<]+)<\/published>/)?.[1]?.trim() ?? "";
 
-  if (!videoId || !title) return null;
+    if (!videoId || !rawTitle) continue;
+    const title = decodeXml(rawTitle);
 
-  return {
-    channelId,
-    videoId,
-    title: decodeXml(title),
-    publishedAt,
-    url: `https://www.youtube.com/watch?v=${videoId}`,
-    thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
-  };
+    // Skip YouTube Shorts so only long-form videos are selected
+    if (href.includes("/shorts/") || /#shorts\b/i.test(title)) {
+      continue;
+    }
+
+    return {
+      channelId,
+      videoId,
+      title,
+      publishedAt,
+      url: `https://www.youtube.com/watch?v=${videoId}`,
+      thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+    };
+  }
+
+  return null;
 }
 
 export async function GET() {
@@ -54,13 +64,13 @@ export async function GET() {
         );
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const xml = await res.text();
-        const parsed = parseLatestEntry(xml, ch.channelId);
+        const parsed = parseLatestLongVideo(xml, ch.channelId);
         if (parsed) {
           results[ch.channelId] = parsed;
           return;
         }
       } catch {
-        // Fall back to static latest video metadata if YouTube RSS is unreachable.
+        // Fall back to static latest long-form video metadata if YouTube RSS is unreachable.
       }
 
       results[ch.channelId] = {
@@ -76,4 +86,3 @@ export async function GET() {
 
   return NextResponse.json({ channels: results });
 }
-
