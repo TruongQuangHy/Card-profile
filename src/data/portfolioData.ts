@@ -1364,5 +1364,23 @@ export const PORTFOLIO_DATA: {
         { name: "Code Review & Mentoring", level: 92, iconName: "Users", tag: "Advanced" },
       ],
     },
+    {
+      title: {
+        en: "Applied AI & Video Automation",
+        vi: "Ứng Dụng AI & Tự Động Hóa Video",
+      },
+      description: {
+        en: "End-to-end AI content pipelines, Video-as-Code rendering, local TTS, and self-evolving agent memory",
+        vi: "Pipeline sản xuất nội dung AI khép kín, Video-as-Code, TTS cục bộ và bộ nhớ AI tự tiến hóa",
+      },
+      skills: [
+        { name: "Gemini AI Asset & Visual Generation", level: 94, iconName: "Sparkles", tag: "Expert" },
+        { name: "Remotion 4.0 & HyperFrames (Video-as-Code)", level: 93, iconName: "Film", tag: "Expert" },
+        { name: "Python & FFmpeg Automated Rendering", level: 92, iconName: "Cpu", tag: "Advanced" },
+        { name: "Local TTS (OmniVoice / Kokoro) & Whisper Sync", level: 91, iconName: "Mic", tag: "Advanced" },
+        { name: "Playwright Browser Automation", level: 92, iconName: "Bot", tag: "Advanced" },
+        { name: "AI Agent Workflows & Self-Evolving Memory", level: 95, iconName: "Brain", tag: "Master" },
+      ],
+    },
   ],
 };

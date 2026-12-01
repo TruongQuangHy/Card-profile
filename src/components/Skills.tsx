@@ -44,6 +44,23 @@ const GROUPS: Group[] = [
     proof: { vi: "NOAN và HyFlim: phát hành bản APK", en: "NOAN and HyFlim: shipped as APKs" },
   },
   {
+    title: { vi: "Ứng dụng AI & Video", en: "Applied AI & Video" },
+    primary: ["Gemini AI", "Remotion 4.0", "AI Agent Workflows", "Python", "FFmpeg"],
+    also: [
+      "OmniVoice / VoiceStudio (Local TTS)",
+      "Kokoro TTS",
+      "Whisper Word-Sync",
+      "Playwright Automation",
+      "HyperFrames",
+      "Self-Evolving Agent Memory",
+      "-14.0 LUFS Mastering",
+    ],
+    proof: {
+      vi: "Vẽ Chuyện Hoang Dã (30+ tập & Mega 60–80p) và CurioShift (Season 1 1080p 60fps): tự động hóa từ kịch bản, sinh ảnh, giọng đọc đến dựng phim & QA",
+      en: "Vẽ Chuyện Hoang Dã (30+ eps & 60–80m Mega) & CurioShift (Season 1 1080p 60fps): automated scripting, AI assets, TTS, rendering & QA",
+    },
+  },
+  {
     title: { vi: "Media", en: "Media" },
     primary: ["HLS.js"],
     also: ["Adaptive bitrate", "Watch-history sync"],

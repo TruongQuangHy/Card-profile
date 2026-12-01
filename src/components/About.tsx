@@ -27,6 +27,13 @@ const FOCUS = [
       en: "NestJS on Fastify, Prisma, PostgreSQL, BullMQ. React Native (Expo) with on-device Vietnamese speech recognition.",
     },
   },
+  {
+    title: { vi: "Ứng dụng AI & Video-as-Code", en: "Applied AI & Video-as-Code" },
+    body: {
+      vi: "Thiết kế pipeline sản xuất tự động bằng Gemini AI, Remotion 4.0, TTS cục bộ (OmniVoice, Kokoro), Whisper word-sync, FFmpeg và bộ nhớ AI tự tiến hóa (.agent_memory) cho 2 kênh YouTube.",
+      en: "End-to-end AI production pipelines using Gemini AI, Remotion 4.0, local TTS (OmniVoice, Kokoro), Whisper word-sync, FFmpeg and self-evolving .agent_memory for two YouTube channels.",
+    },
+  },
 ];
 
 export default function About() {
@@ -72,7 +79,7 @@ export default function About() {
         </Reveal>
       </div>
 
-      <div className="mt-16 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line md:grid-cols-3">
+      <div className="mt-16 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line md:grid-cols-2">
         {FOCUS.map((f, i) => (
           <Reveal key={f.title.en} delay={i * 0.06} className="bg-surface p-7 sm:p-8">
             <h3 className="font-display text-lg font-semibold tracking-tight text-fg">{f.title[lang]}</h3>

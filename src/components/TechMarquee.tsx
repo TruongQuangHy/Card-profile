@@ -20,6 +20,11 @@ const STACK = [
   "BullMQ",
   "React Native",
   "WebSocket",
+  "Remotion",
+  "Python",
+  "FFmpeg",
+  "Gemini AI",
+  "Playwright",
 ];
 
 /** A quiet, edge-faded strip of the daily stack. Pauses on hover; static for reduced motion. */
