@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Play, Youtube } from "lucide-react";
@@ -11,6 +11,25 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProjectDetailModal } from "@/components/ProjectDetailModal";
 
 type Filter = Project["category"];
+
+interface LatestVideoInfo {
+  videoId: string;
+  title: string;
+  publishedAt: string;
+}
+
+function formatPublishedDate(iso: string, lang: "vi" | "en"): string {
+  if (!iso) return "";
+  try {
+    return new Intl.DateTimeFormat(lang === "vi" ? "vi-VN" : "en-US", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    }).format(new Date(iso));
+  } catch {
+    return "";
+  }
+}
 
 const FILTERS: { id: Filter; vi: string; en: string }[] = [
   { id: "all", vi: "Tất cả", en: "All" },
@@ -98,6 +117,30 @@ export function Projects() {
   const { lang } = usePortfolio();
   const [filter, setFilter] = useState<Filter>("all");
   const [active, setActive] = useState<Project | null>(null);
+  const [playingChannel, setPlayingChannel] = useState<string | null>(null);
+  const [latestVideos, setLatestVideos] = useState<Record<string, LatestVideoInfo>>(() => {
+    const initial: Record<string, LatestVideoInfo> = {};
+    PORTFOLIO_DATA.youtubeChannels.forEach((ch) => {
+      initial[ch.channelId] = ch.fallbackLatestVideo;
+    });
+    return initial;
+  });
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/youtube/latest")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data?.channels) return;
+        setLatestVideos((prev) => ({ ...prev, ...data.channels }));
+      })
+      .catch(() => {
+        // Keep fallback metadata
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const list = useMemo(
     () => PORTFOLIO_DATA.projects.filter((p) => filter === "all" || p.category === filter),
@@ -139,6 +182,9 @@ export function Projects() {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {PORTFOLIO_DATA.youtubeChannels.map((ch) => {
             const relatedProject = PORTFOLIO_DATA.projects.find((p) => p.id === ch.projectId);
+            const latest = latestVideos[ch.channelId] ?? ch.fallbackLatestVideo;
+            const isPlaying = playingChannel === ch.channelId;
+            const publishedLabel = formatPublishedDate(latest.publishedAt, lang);
             return (
               <div
                 key={ch.id}
@@ -147,7 +193,7 @@ export function Projects() {
                 <div>
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-line bg-surface-2">
+                      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-line-strong bg-surface-2">
                         <Image src={ch.logo} alt={ch.name} fill sizes="48px" className="object-cover" />
                       </div>
                       <div className="min-w-0">
@@ -167,6 +213,56 @@ export function Projects() {
                   <p className="mt-3 text-sm font-medium text-accent">{ch.niche[lang]}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-fg-2">{ch.description[lang]}</p>
 
+                  {/* Latest YouTube Video Inline Player */}
+                  <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-surface-2">
+                    <div className="relative aspect-video w-full bg-black">
+                      {isPlaying ? (
+                        <iframe
+                          src={`https://www.youtube.com/embed/${latest.videoId}?autoplay=1&rel=0`}
+                          title={latest.title}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowFullScreen
+                          className="h-full w-full border-0"
+                        />
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            soundFx.playClick();
+                            setPlayingChannel(ch.channelId);
+                          }}
+                          className="group/vid relative block h-full w-full text-left"
+                          aria-label={`${lang === "vi" ? "Phát video mới nhất" : "Play latest video"}: ${latest.title}`}
+                        >
+                          <img
+                            src={`https://i.ytimg.com/vi/${latest.videoId}/hqdefault.jpg`}
+                            alt={latest.title}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover/vid:scale-[1.03]"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#ff0033] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white shadow">
+                            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                            {lang === "vi" ? "Video mới nhất" : "Latest video"}
+                          </span>
+                          <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#ff0033]/95 text-white shadow-lg transition-transform duration-300 group-hover/vid:scale-110">
+                            <Play className="ml-0.5 h-5 w-5 fill-current" />
+                          </span>
+                        </button>
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
+                      <p className="min-w-0 truncate text-xs font-medium text-fg" title={latest.title}>
+                        {latest.title}
+                      </p>
+                      {publishedLabel && (
+                        <span className="shrink-0 font-mono text-[11px] text-muted tabular">
+                          {publishedLabel}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {ch.highlights[lang].map((item) => (
                       <span key={item} className="chip">
@@ -184,8 +280,8 @@ export function Projects() {
                     onClick={() => soundFx.playClick()}
                     className="btn btn-primary h-9 px-3.5 text-xs"
                   >
-                    <Play className="h-3.5 w-3.5 fill-current" />
-                    {lang === "vi" ? "Xem kênh YouTube" : "Watch on YouTube"}
+                    <Youtube className="h-3.5 w-3.5" />
+                    {lang === "vi" ? "Mở kênh YouTube" : "Open channel"}
                   </a>
                   {relatedProject && (
                     <button

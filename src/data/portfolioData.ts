@@ -110,6 +110,7 @@ export interface SkillCategory {
 
 export interface YouTubeChannel {
   id: string;
+  channelId: string;
   name: string;
   handle: string;
   url: string;
@@ -117,6 +118,11 @@ export interface YouTubeChannel {
   projectId: string;
   logo: string;
   banner: string;
+  fallbackLatestVideo: {
+    videoId: string;
+    title: string;
+    publishedAt: string;
+  };
   language: {
     en: string;
     vi: string;
@@ -206,13 +212,19 @@ export const PORTFOLIO_DATA: {
   youtubeChannels: [
     {
       id: "ve-chuyen-hoang-da",
+      channelId: "UCMX7XBHXoiq_kWIUo73n1Vw",
       name: "Vẽ Chuyện Hoang Dã",
       handle: "Wild Tales Sketch",
       url: "https://www.youtube.com/channel/UCMX7XBHXoiq_kWIUo73n1Vw",
       repoUrl: "https://github.com/hytruong-dev/wildlife-comic-studio",
       projectId: "wildlife-comic-studio",
-      logo: "/images/ve-chuyen-hoang-da-logo.png",
+      logo: "/images/ve-chuyen-hoang-da-logo.jpg",
       banner: "/images/ve-chuyen-hoang-da-screen.png",
+      fallbackLatestVideo: {
+        videoId: "j6swQ3B-yg0",
+        title: "Tại Sao Loài Chuột Xấu Xí Nhất Hành Tinh Không Bao Giờ Bị Ung Thư?! #độngvật #chuộtchũi",
+        publishedAt: "2026-12-01T04:30:09+00:00",
+      },
       language: { en: "Vietnamese", vi: "Tiếng Việt" },
       niche: {
         en: "Hand-Drawn Wildlife Stories & Mega Documentaries",
@@ -229,13 +241,19 @@ export const PORTFOLIO_DATA: {
     },
     {
       id: "curioshift",
+      channelId: "UC9jU8XyUAsihnDIM8rtOH-w",
       name: "CurioShift",
       handle: "@CurioShiftMind",
       url: "https://www.youtube.com/@CurioShiftMind",
       repoUrl: "https://github.com/hytruong-dev/kebab-case",
       projectId: "brain-explainer-studio",
-      logo: "/images/curioshift-logo.png",
+      logo: "/images/curioshift-logo.jpg",
       banner: "/images/curioshift-screen.jpg",
+      fallbackLatestVideo: {
+        videoId: "nuY5dzPkSLI",
+        title: "24 Choices Made People Buy 10x Less Jam #shorts",
+        publishedAt: "2026-11-30T15:10:17+00:00",
+      },
       language: { en: "English (US/UK)", vi: "Tiếng Anh (Quốc tế)" },
       niche: {
         en: "Animated Psychology & Neuroscience Explainers",
@@ -944,7 +962,7 @@ export const PORTFOLIO_DATA: {
       featured: true,
       image: "/images/ve-chuyen-hoang-da-screen.png",
       imageFit: "cover",
-      logo: "/images/ve-chuyen-hoang-da-logo.png",
+      logo: "/images/ve-chuyen-hoang-da-logo.jpg",
       liveUrl: "https://www.youtube.com/channel/UCMX7XBHXoiq_kWIUo73n1Vw",
       githubUrl: "https://github.com/hytruong-dev/wildlife-comic-studio",
       role: {
@@ -1022,7 +1040,7 @@ export const PORTFOLIO_DATA: {
       featured: true,
       image: "/images/curioshift-screen.jpg",
       imageFit: "cover",
-      logo: "/images/curioshift-logo.png",
+      logo: "/images/curioshift-logo.jpg",
       liveUrl: "https://www.youtube.com/@CurioShiftMind",
       githubUrl: "https://github.com/hytruong-dev/kebab-case",
       role: {
