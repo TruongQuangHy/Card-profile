@@ -255,30 +255,45 @@ function IdCard() {
 }
 
 export function Hero() {
-  const { personal } = PORTFOLIO_DATA;
+  const { personal, metrics } = PORTFOLIO_DATA;
   const { lang, setCVOpen } = usePortfolio();
   const reduced = useReducedMotion();
   const time = useHcmClock();
+  const vi = lang === "vi";
 
   const rise = (delay: number) =>
     reduced
       ? {}
       : {
-          initial: { opacity: 0, y: 22, filter: "blur(6px)" },
+          initial: { opacity: 0, y: 20, filter: "blur(6px)" },
           animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-          transition: { duration: 0.9, delay, ease: EASE },
+          transition: { duration: 0.85, delay, ease: EASE },
         };
 
   return (
-    <section id="home" aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-center pt-[92px] pb-16">
-      <div className="grid w-full items-center gap-14 lg:grid-cols-[1.25fr_1fr]">
+    <section id="home" aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-center pt-[96px] pb-16">
+      <div className="grid w-full items-center gap-14 lg:grid-cols-[1.28fr_1fr]">
         <div>
+          <motion.div {...rise(0.02)} className="mb-6 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-line-strong bg-surface/90 px-3.5 py-1.5 text-xs text-fg-2 backdrop-blur-md">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7ee2a8] opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#7ee2a8]" />
+            </span>
+            <span>{vi ? "Sẵn sàng cho vai trò Senior / Tech Lead" : "Open to Senior / Tech Lead roles"}</span>
+            <span className="text-subtle">·</span>
+            <span className="inline-flex items-center gap-1 text-muted">
+              <MapPin className="h-3 w-3 text-accent" />
+              {vi ? "TP.HCM" : "HCMC"}
+              {time && <span className="font-mono text-[11px] text-fg-2 tabular">{time}</span>}
+            </span>
+          </motion.div>
+
           <motion.h1
             id="hero-title"
-            {...rise(0.05)}
-            className="font-display text-[clamp(2.75rem,7.2vw,5.6rem)] font-bold leading-[0.98] tracking-[-0.035em] text-fg"
+            {...rise(0.07)}
+            className="font-display text-[clamp(2.75rem,6.8vw,5.4rem)] font-bold leading-[0.98] tracking-[-0.035em] text-fg"
           >
-            {lang === "vi" ? (
+            {vi ? (
               <>
                 Giao diện nhanh,
                 <br />
@@ -293,23 +308,23 @@ export function Hero() {
             )}
           </motion.h1>
 
-          <motion.p {...rise(0.15)} className="mt-7 max-w-[56ch] text-lg leading-relaxed text-fg-2">
-            {lang === "vi" ? (
+          <motion.p {...rise(0.15)} className="mt-7 max-w-[58ch] text-base leading-relaxed text-fg-2 sm:text-lg">
+            {vi ? (
               <>
-                Tôi là <strong className="font-semibold text-fg">Trương Quang Hy</strong>, kỹ sư Front-End &amp; Full-Stack ở TP.HCM.
-                Hơn 3 năm làm nhắn tin thời gian thực, lưu trữ đám mây, cổng quản trị Web3 và ứng dụng React Native.
+                Tôi là <strong className="font-semibold text-fg">Trương Quang Hy</strong>, kỹ sư Front-End, Full-Stack &amp; Ứng dụng AI tại TP.HCM.
+                Hơn 3 năm xây dựng nhắn tin thời gian thực, lưu trữ đám mây, ứng dụng React Native và hai xưởng sản xuất kênh YouTube tự động bằng AI.
               </>
             ) : (
               <>
-                I&apos;m <strong className="font-semibold text-fg">Truong Quang Hy</strong>, a Front-End &amp; Full-Stack engineer in Ho Chi Minh City.
-                3+ years on real-time messaging, cloud storage, Web3 admin portals and React Native apps.
+                I&apos;m <strong className="font-semibold text-fg">Truong Quang Hy</strong>, a Front-End, Full-Stack &amp; Applied AI engineer in Ho Chi Minh City.
+                3+ years shipping real-time messaging, cloud storage, React Native apps and two automated AI YouTube studios.
               </>
             )}
           </motion.p>
 
-          <motion.div {...rise(0.25)} className="mt-9 flex flex-wrap items-center gap-3">
+          <motion.div {...rise(0.22)} className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#projects" className="btn btn-primary group h-12 px-5" onClick={() => soundFx.playClick()}>
-              {lang === "vi" ? "Xem dự án" : "See the work"}
+              {vi ? "Xem dự án & kênh AI" : "Explore work & AI studios"}
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
             <button
@@ -320,32 +335,34 @@ export function Hero() {
               className="btn btn-ghost h-12 px-5"
             >
               <FileText className="h-4 w-4" />
-              {lang === "vi" ? "Xem CV" : "View CV"}
+              {vi ? "Xem CV" : "View CV"}
             </button>
+            <CopyRow value={personal.email} display={personal.email} label="Email" icon={<span className="text-xs">@</span>} />
           </motion.div>
 
-          <motion.div {...rise(0.35)} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-6">
-            <span className="inline-flex items-center gap-2 text-sm text-fg-2">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7ee2a8] opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#7ee2a8]" />
-              </span>
-              {lang === "vi" ? "Đang nhận cơ hội mới" : "Open to new roles"}
-            </span>
-            <CopyRow value={personal.email} display={personal.email} label="Email" icon={<span className="text-xs">@</span>} />
-            <span className="inline-flex items-center gap-2 text-sm text-fg-2">
-              <MapPin className="h-3.5 w-3.5 text-subtle" />
-              {lang === "vi" ? "Thủ Đức, TP.HCM" : "Thu Duc, HCMC"}
-              {time && <span className="font-mono text-[13px] text-subtle tabular">{time}</span>}
-            </span>
-          </motion.div>
+          {/* Compact Impact Ribbon */}
+          <motion.dl {...rise(0.3)} className="mt-10 grid grid-cols-2 gap-3 border-t border-line pt-7 sm:grid-cols-4">
+            {[
+              { value: metrics[0].value, label: vi ? "Năm kinh nghiệm" : "Years exp" },
+              { value: metrics[1].value, label: vi ? "Dự án sản xuất" : "Shipped apps" },
+              { value: "2", label: vi ? "Kênh YouTube AI" : "AI YouTube studios" },
+              { value: metrics[2].value, label: vi ? "Độ ổn định SSR" : "SSR uptime" },
+            ].map((item) => (
+              <div key={item.label} className="rounded-2xl border border-line bg-surface/75 px-3.5 py-3">
+                <dd className="font-display text-xl font-semibold tracking-tight text-fg tabular sm:text-2xl">
+                  {item.value}
+                </dd>
+                <dt className="mt-0.5 text-xs text-muted">{item.label}</dt>
+              </div>
+            ))}
+          </motion.dl>
         </div>
 
         <motion.div
           className="flex justify-center lg:justify-end"
           initial={reduced ? undefined : { opacity: 0, y: 30, rotateX: 12 }}
           animate={reduced ? undefined : { opacity: 1, y: 0, rotateX: 0 }}
-          transition={{ duration: 1.1, delay: 0.3, ease: EASE }}
+          transition={{ duration: 1.05, delay: 0.25, ease: EASE }}
           style={{ transformPerspective: 1200 }}
         >
           <IdCard />

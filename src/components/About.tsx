@@ -1,12 +1,14 @@
 "use client";
 
 import React from "react";
+import { LayoutGrid, Radio, Smartphone, Sparkles } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { Reveal } from "@/components/ui/Reveal";
 
 const FOCUS = [
   {
+    icon: LayoutGrid,
     title: { vi: "Kiến trúc front-end", en: "Front-end architecture" },
     body: {
       vi: "Vue 3 / Nuxt 3 và React 19 / Next.js. Tổ chức mã theo Feature-Sliced Design, Nx monorepo, design system trên Storybook.",
@@ -14,6 +16,7 @@ const FOCUS = [
     },
   },
   {
+    icon: Radio,
     title: { vi: "Thời gian thực", en: "Real-time" },
     body: {
       vi: "WebSocket có heartbeat và tự kết nối lại, giao diện lạc quan không trùng tin nhắn, hỗ trợ RTL cho TBChat.",
@@ -21,6 +24,7 @@ const FOCUS = [
     },
   },
   {
+    icon: Smartphone,
     title: { vi: "Full-stack & di động", en: "Full-stack & mobile" },
     body: {
       vi: "NestJS trên Fastify, Prisma, PostgreSQL, BullMQ. React Native (Expo) với nhận dạng giọng nói tiếng Việt trên thiết bị.",
@@ -28,6 +32,7 @@ const FOCUS = [
     },
   },
   {
+    icon: Sparkles,
     title: { vi: "Ứng dụng AI & Video-as-Code", en: "Applied AI & Video-as-Code" },
     body: {
       vi: "Thiết kế pipeline sản xuất tự động bằng Gemini AI, Remotion 4.0, TTS cục bộ (OmniVoice, Kokoro), Whisper word-sync, FFmpeg và bộ nhớ AI tự tiến hóa (.agent_memory) cho 2 kênh YouTube.",
@@ -79,13 +84,21 @@ export default function About() {
         </Reveal>
       </div>
 
-      <div className="mt-16 grid gap-px overflow-hidden rounded-[22px] border border-line bg-line md:grid-cols-2">
-        {FOCUS.map((f, i) => (
-          <Reveal key={f.title.en} delay={i * 0.06} className="bg-surface p-7 sm:p-8">
-            <h3 className="font-display text-lg font-semibold tracking-tight text-fg">{f.title[lang]}</h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-fg-2">{f.body[lang]}</p>
-          </Reveal>
-        ))}
+      <div className="mt-16 grid gap-5 md:grid-cols-2">
+        {FOCUS.map((f, i) => {
+          const Icon = f.icon;
+          return (
+            <Reveal key={f.title.en} delay={i * 0.05} className="panel group p-6 sm:p-7 transition-colors duration-300 hover:border-line-strong">
+              <div className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface-2 text-accent transition-colors group-hover:border-accent/35">
+                  <Icon className="h-4 w-4" />
+                </span>
+                <h3 className="font-display text-lg font-semibold tracking-tight text-fg">{f.title[lang]}</h3>
+              </div>
+              <p className="mt-3.5 text-[15px] leading-relaxed text-fg-2">{f.body[lang]}</p>
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );

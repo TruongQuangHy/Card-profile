@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, ExternalLink, Play, X, Youtube } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Layers, Play, Sparkles, X, Youtube } from "lucide-react";
 import { PORTFOLIO_DATA, Project, YouTubeChannel } from "@/data/portfolioData";
 import { usePortfolio } from "@/context/PortfolioContext";
 import { soundFx } from "@/lib/sound";
@@ -34,18 +34,135 @@ function formatPublishedDate(iso: string, lang: "vi" | "en"): string {
 
 const FILTERS: { id: Filter; vi: string; en: string }[] = [
   { id: "all", vi: "Tất cả", en: "All" },
+  { id: "ai_media", vi: "AI & Video", en: "AI & Video" },
   { id: "enterprise", vi: "Doanh nghiệp", en: "Enterprise" },
   { id: "realtime_ai", vi: "Thời gian thực", en: "Real-time" },
   { id: "mobile", vi: "Di động", en: "Mobile" },
   { id: "streaming", vi: "Streaming", en: "Streaming" },
   { id: "email_edm", vi: "HTML Email & EDM", en: "HTML Email & EDM" },
-  { id: "ai_media", vi: "AI & Video", en: "AI & Video" },
 ];
 
-function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
+function FlagshipProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
   const { lang } = usePortfolio();
   const reduced = useReducedMotion();
-  const wide = project.featured && index < 2;
+  const vi = lang === "vi";
+
+  return (
+    <motion.li
+      layout={!reduced}
+      initial={{ opacity: 0, y: reduced ? 0 : 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      className="md:col-span-2"
+    >
+      <button
+        type="button"
+        onClick={() => {
+          soundFx.playClick();
+          onOpen();
+        }}
+        onMouseEnter={() => soundFx.playHover()}
+        aria-haspopup="dialog"
+        className="group panel-interactive grid w-full overflow-hidden text-left lg:grid-cols-[1.15fr_1fr]"
+      >
+        {/* Visual Stage */}
+        <div className="relative min-h-[240px] overflow-hidden border-b border-line bg-surface-2 lg:min-h-[360px] lg:border-b-0 lg:border-r">
+          {project.image && (
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              sizes="(min-width: 1024px) 620px, 100vw"
+              className={`${
+                project.imageFit === "contain" ? "object-contain p-8" : "object-cover"
+              } transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]`}
+            />
+          )}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
+
+          {/* Floating Logo & Category Badge */}
+          <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-ink/75 py-1 pl-1.5 pr-3 backdrop-blur-md">
+              {project.logo && (
+                <span className="relative h-6 w-6 overflow-hidden rounded-full border border-white/15 bg-surface-2">
+                  <Image src={project.logo} alt="" fill sizes="24px" className="object-cover" />
+                </span>
+              )}
+              <span className="font-mono text-[11px] font-medium text-fg">{project.categoryLabel[lang]}</span>
+            </div>
+            <span className="rounded-full border border-white/10 bg-ink/75 px-3 py-1 font-mono text-[11px] text-fg-2 backdrop-blur-md tabular">
+              {project.period.replace("Present", vi ? "Nay" : "Present")}
+            </span>
+          </div>
+
+          {/* Bottom Client Tag */}
+          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+            <span className="rounded-lg border border-white/10 bg-ink/70 px-2.5 py-1 text-xs font-medium text-fg-2 backdrop-blur-md">
+              {project.clientOrOrg}
+            </span>
+          </div>
+        </div>
+
+        {/* Editorial Content */}
+        <div className="flex flex-col p-6 sm:p-8">
+          <p className="font-mono text-xs text-accent">{project.role[lang]}</p>
+
+          <h3 className="mt-2.5 font-display text-2xl font-semibold leading-tight tracking-[-0.02em] text-fg sm:text-[1.75rem]">
+            <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">
+              {project.title}
+            </span>
+          </h3>
+
+          <p className="mt-3 text-[15px] leading-relaxed text-fg-2 line-clamp-3">{project.tagline[lang]}</p>
+
+          {/* Compact KPI Strip */}
+          {project.stats.length > 0 && (
+            <dl className="mt-6 grid grid-cols-3 gap-2">
+              {project.stats.slice(0, 3).map((stat) => (
+                <div
+                  key={stat.label.en}
+                  className="rounded-xl border border-line bg-surface-2/75 px-3 py-2.5 transition-colors group-hover:border-line-strong"
+                >
+                  <dd className="font-display text-sm font-semibold text-fg sm:text-[15px] truncate">{stat.value}</dd>
+                  <dt className="mt-0.5 truncate text-[11px] text-muted">{stat.label[lang]}</dt>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <div className="mt-auto pt-6">
+            <div className="flex flex-wrap gap-1.5">
+              {project.techStack.slice(0, 6).map((t) => (
+                <span key={t} className="chip">
+                  {t}
+                </span>
+              ))}
+              {project.techStack.length > 6 && (
+                <span className="chip text-subtle">+{project.techStack.length - 6}</span>
+              )}
+            </div>
+
+            <div className="mt-5 flex items-center justify-between border-t border-line pt-4">
+              <span className="text-sm font-medium text-fg-2 transition-colors group-hover:text-accent">
+                {vi ? "Xem chi tiết kiến trúc" : "Inspect case study"}
+              </span>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 text-fg-2 transition-[background-color,border-color,color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </div>
+          </div>
+        </div>
+      </button>
+    </motion.li>
+  );
+}
+
+function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
+  const { lang } = usePortfolio();
+  const reduced = useReducedMotion();
+  const vi = lang === "vi";
+  const topStat = project.stats[0];
 
   return (
     <motion.li
@@ -53,58 +170,80 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
       initial={{ opacity: 0, y: reduced ? 0 : 14 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className={wide ? "md:col-span-2" : ""}
+      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
     >
       <button
+        type="button"
         onClick={() => {
           soundFx.playClick();
           onOpen();
         }}
         onMouseEnter={() => soundFx.playHover()}
         aria-haspopup="dialog"
-        className="group panel relative flex h-full w-full flex-col overflow-hidden text-left transition-colors duration-300 hover:border-line-strong"
+        className="group panel-interactive flex h-full w-full flex-col overflow-hidden text-left"
       >
         {project.image && (
-          <div className={`relative overflow-hidden border-b border-line bg-surface-2 ${wide ? "aspect-[21/9]" : "aspect-[16/9]"}`}>
+          <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-surface-2">
             <Image
               src={project.image}
-              alt=""
+              alt={project.title}
               fill
-              sizes={wide ? "(min-width: 768px) 1100px, 100vw" : "(min-width: 768px) 540px, 100vw"}
+              sizes="(min-width: 768px) 540px, 100vw"
               className={`${
                 project.imageFit === "contain" ? "object-contain p-6" : "object-cover"
-              } transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]`}
+              } transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]`}
             />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface via-transparent to-black/25 opacity-90" />
+
+            <div className="absolute inset-x-3.5 top-3.5 flex items-center justify-between gap-2">
+              {project.logo ? (
+                <span className="relative h-9 w-9 overflow-hidden rounded-xl border border-white/15 bg-ink/80 shadow-md backdrop-blur-md">
+                  <Image src={project.logo} alt="" fill sizes="36px" className="object-cover" />
+                </span>
+              ) : (
+                <span className="rounded-lg border border-white/10 bg-ink/75 px-2.5 py-1 font-mono text-[11px] text-fg backdrop-blur-md">
+                  {project.categoryLabel[lang]}
+                </span>
+              )}
+              {topStat && (
+                <span className="rounded-full border border-white/12 bg-ink/80 px-2.5 py-1 font-mono text-[11px] font-medium text-accent backdrop-blur-md">
+                  {topStat.value}
+                </span>
+              )}
+            </div>
           </div>
         )}
 
-        <div className="flex flex-1 flex-col p-6 sm:p-7">
-          <div className="flex items-center justify-between gap-4 font-mono text-[12px] text-muted">
-            <span>{project.categoryLabel[lang]}</span>
-            <span className="tabular">{project.period.replace("Present", lang === "vi" ? "Nay" : "Present")}</span>
+        <div className="flex flex-1 flex-col p-6">
+          <div className="flex items-center justify-between gap-3 font-mono text-[11.5px] text-muted">
+            <span className="text-accent/90">{project.categoryLabel[lang]}</span>
+            <span className="tabular">{project.period.replace("Present", vi ? "Nay" : "Present")}</span>
           </div>
 
-          <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-fg">
+          <h3 className="mt-3 font-display text-xl font-semibold leading-snug tracking-tight text-fg sm:text-[1.35rem]">
             <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]">
               {project.title}
             </span>
           </h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-fg-2 line-clamp-3">{project.tagline[lang]}</p>
 
-          <p className="mt-4 text-sm text-muted">
+          <p className="mt-2 text-sm leading-relaxed text-fg-2 line-clamp-3">{project.tagline[lang]}</p>
+
+          <p className="mt-3.5 text-xs text-muted">
             {project.role[lang]} · {project.clientOrOrg}
           </p>
 
-          <div className="mt-auto flex items-end justify-between gap-4 pt-6">
+          <div className="mt-auto flex items-end justify-between gap-3 pt-5">
             <div className="flex flex-wrap gap-1.5">
-              {project.techStack.slice(0, wide ? 6 : 4).map((t) => (
+              {project.techStack.slice(0, 4).map((t) => (
                 <span key={t} className="chip">
                   {t}
                 </span>
               ))}
+              {project.techStack.length > 4 && (
+                <span className="chip text-subtle">+{project.techStack.length - 4}</span>
+              )}
             </div>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line text-fg-2 transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 text-fg-2 transition-[background-color,border-color,color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink">
               <ArrowUpRight className="h-4 w-4" />
             </span>
           </div>
@@ -116,6 +255,7 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
 
 export function Projects() {
   const { lang } = usePortfolio();
+  const vi = lang === "vi";
   const [filter, setFilter] = useState<Filter>("all");
   const [active, setActive] = useState<Project | null>(null);
   const [videoModal, setVideoModal] = useState<{ channel: YouTubeChannel; video: LatestVideoInfo } | null>(null);
@@ -147,6 +287,7 @@ export function Projects() {
     () => PORTFOLIO_DATA.projects.filter((p) => filter === "all" || p.category === filter),
     [filter]
   );
+
   const counts = useMemo(() => {
     const m: Record<string, number> = { all: PORTFOLIO_DATA.projects.length };
     PORTFOLIO_DATA.projects.forEach((p) => (m[p.category] = (m[p.category] ?? 0) + 1));
@@ -157,43 +298,105 @@ export function Projects() {
     <section id="projects" aria-labelledby="projects-title" className="scroll-mt-24">
       <SectionHeading
         id="projects-title"
-        title={lang === "vi" ? "Dự án" : "Projects"}
+        title={vi ? "Dự án & Kênh AI" : "Selected Work & AI Studios"}
         lead={
-          lang === "vi"
-            ? "Sản phẩm đang chạy thật: nhắn tin mã hóa, lưu trữ đám mây, cổng quản trị, hai ứng dụng cá nhân và hai hệ thống sản xuất kênh YouTube AI."
-            : "Products running in production: encrypted chat, cloud storage, admin portals, two personal apps and two AI YouTube production studios."
+          vi
+            ? "Từ hệ thống nhắn tin mã hóa, lưu trữ đám mây, ứng dụng di động đến hai xưởng sản xuất kênh YouTube tự động hóa bằng AI."
+            : "From encrypted real-time chat, cloud storage, and mobile apps to two end-to-end AI YouTube production studios."
+        }
+        aside={
+          <div className="inline-flex items-center gap-2 self-start rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-fg-2 md:self-end">
+            <Layers className="h-3.5 w-3.5 text-accent" />
+            <span className="tabular">
+              {PORTFOLIO_DATA.projects.length} {vi ? "dự án" : "projects"} · {PORTFOLIO_DATA.youtubeChannels.length}{" "}
+              {vi ? "kênh YouTube" : "YouTube channels"}
+            </span>
+          </div>
         }
       />
 
-      <div id="youtube-channels" className="mb-12 scroll-mt-24">
-        <div className="mb-4 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#ff0033]/15 text-[#ff3b5c]">
+      {/* ACT 1: YouTube AI Creator Studios — Cinema Stage */}
+      <div id="youtube-channels" className="mb-16 scroll-mt-24">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#ff3b5c]/25 bg-[#ff0033]/12 text-[#ff4d6d]">
               <Youtube className="h-4 w-4" />
             </span>
-            <h3 className="font-display text-lg font-semibold tracking-tight text-fg">
-              {lang === "vi" ? "Kênh YouTube đang xây dựng" : "YouTube Channels in Progress"}
-            </h3>
+            <div>
+              <h3 className="font-display text-xl font-semibold tracking-tight text-fg">
+                {vi ? "Xưởng nội dung YouTube AI đang vận hành" : "Live AI YouTube Studios"}
+              </h3>
+              <p className="text-xs text-muted">
+                {vi
+                  ? "Bấm vào poster để xem video dài mới nhất trực tiếp trong khung rạp chiếu."
+                  : "Click any poster to watch the latest long-form episode in theater mode."}
+              </p>
+            </div>
           </div>
-          <span className="font-mono text-xs text-muted">
-            {lang === "vi" ? "2 kênh · Tự động hóa bằng AI" : "2 channels · AI-powered"}
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-2 px-3 py-1 font-mono text-[11px] text-fg-2">
+            <Sparkles className="h-3 w-3 text-accent" />
+            {vi ? "Tự động đồng bộ từ YouTube" : "Auto-synced from YouTube"}
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {PORTFOLIO_DATA.youtubeChannels.map((ch) => {
             const relatedProject = PORTFOLIO_DATA.projects.find((p) => p.id === ch.projectId);
             const latest = latestVideos[ch.channelId] ?? ch.fallbackLatestVideo;
             const publishedLabel = formatPublishedDate(latest.publishedAt, lang);
+
             return (
-              <div
-                key={ch.id}
-                className="panel group relative flex flex-col justify-between overflow-hidden p-5 sm:p-6 transition-colors duration-300 hover:border-line-strong"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-line-strong bg-surface-2">
+              <article key={ch.id} className="panel-interactive flex flex-col overflow-hidden">
+                {/* Full-bleed Cinema Video Poster */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFx.playClick();
+                    setVideoModal({ channel: ch, video: latest });
+                  }}
+                  onMouseEnter={() => soundFx.playHover()}
+                  className="group/vid relative block aspect-video w-full overflow-hidden border-b border-line bg-black text-left"
+                  aria-label={`${vi ? "Mở popup xem video mới nhất" : "Open latest video"}: ${latest.title}`}
+                >
+                  <img
+                    src={`https://i.ytimg.com/vi/${latest.videoId}/hqdefault.jpg`}
+                    alt={latest.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/vid:scale-[1.05]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b0e14] via-black/30 to-black/20" />
+
+                  {/* Top Badges */}
+                  <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e6002e] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-white shadow-lg">
+                      <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                      {vi ? "Video dài mới nhất" : "Latest episode"}
+                    </span>
+                    {publishedLabel && (
+                      <span className="rounded-full border border-white/15 bg-black/65 px-2.5 py-1 font-mono text-[11px] text-white/90 backdrop-blur-md tabular">
+                        {publishedLabel}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Center Theater Play Trigger */}
+                  <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-black/55 text-white shadow-[0_14px_34px_rgba(0,0,0,0.65)] backdrop-blur-md transition-[transform,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/vid:scale-110 group-hover/vid:border-[#ff4d6d] group-hover/vid:bg-[#e6002e]">
+                    <Play className="ml-0.5 h-6 w-6 fill-current" />
+                  </span>
+
+                  {/* Bottom Overlaid Video Title */}
+                  <div className="absolute inset-x-4 bottom-3.5">
+                    <p className="line-clamp-2 font-display text-sm font-semibold leading-snug text-white drop-shadow sm:text-[15px]">
+                      {latest.title}
+                    </p>
+                  </div>
+                </button>
+
+                {/* Channel Meta & Actions */}
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-line-strong bg-surface-2 shadow-sm">
                         <Image src={ch.logo} alt={ch.name} fill sizes="48px" className="object-cover" />
                       </div>
                       <div className="min-w-0">
@@ -205,51 +408,10 @@ export function Projects() {
                         </p>
                       </div>
                     </div>
-                    <span className="shrink-0 rounded-full border border-line bg-surface-2 px-2.5 py-1 font-mono text-[11px] text-fg-2">
-                      YouTube
-                    </span>
                   </div>
 
-                  <p className="mt-3 text-sm font-medium text-accent">{ch.niche[lang]}</p>
+                  <p className="mt-4 text-sm font-medium text-accent">{ch.niche[lang]}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-fg-2">{ch.description[lang]}</p>
-
-                  {/* Latest YouTube Long-Form Video Preview (opens popup modal) */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundFx.playClick();
-                      setVideoModal({ channel: ch, video: latest });
-                    }}
-                    className="group/vid mt-4 block w-full overflow-hidden rounded-2xl border border-line bg-surface-2 text-left transition-colors hover:border-line-strong"
-                    aria-label={`${lang === "vi" ? "Mở popup xem video mới nhất" : "Open latest video"}: ${latest.title}`}
-                  >
-                    <div className="relative aspect-video w-full overflow-hidden bg-black">
-                      <img
-                        src={`https://i.ytimg.com/vi/${latest.videoId}/hqdefault.jpg`}
-                        alt={latest.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover/vid:scale-[1.03]"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#ff0033] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white shadow">
-                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                        {lang === "vi" ? "Video mới nhất" : "Latest video"}
-                      </span>
-                      <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#ff0033]/95 text-white shadow-lg transition-transform duration-300 group-hover/vid:scale-110">
-                        <Play className="ml-0.5 h-5 w-5 fill-current" />
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between gap-3 px-3.5 py-2.5">
-                      <p className="min-w-0 truncate text-xs font-medium text-fg group-hover/vid:text-accent transition-colors" title={latest.title}>
-                        {latest.title}
-                      </p>
-                      {publishedLabel && (
-                        <span className="shrink-0 font-mono text-[11px] text-muted tabular">
-                          {publishedLabel}
-                        </span>
-                      )}
-                    </div>
-                  </button>
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {ch.highlights[lang].map((item) => (
@@ -258,103 +420,135 @@ export function Projects() {
                       </span>
                     ))}
                   </div>
-                </div>
 
-                <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-line pt-4">
-                  <a
-                    href={ch.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => soundFx.playClick()}
-                    className="btn btn-primary h-9 px-3.5 text-xs"
-                  >
-                    <Youtube className="h-3.5 w-3.5" />
-                    {lang === "vi" ? "Mở kênh YouTube" : "Open channel"}
-                  </a>
-                  {relatedProject && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        soundFx.playClick();
-                        setActive(relatedProject);
-                      }}
-                      className="btn btn-ghost h-9 px-3.5 text-xs"
-                    >
-                      {lang === "vi" ? "Chi tiết hệ thống" : "Pipeline details"}
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
-                  )}
+                  <div className="mt-auto pt-5">
+                    <div className="flex flex-wrap items-center gap-2.5 border-t border-line pt-5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          soundFx.playClick();
+                          setVideoModal({ channel: ch, video: latest });
+                        }}
+                        className="btn btn-primary h-10 px-4 text-xs"
+                      >
+                        <Play className="h-3.5 w-3.5 fill-current" />
+                        {vi ? "Xem video mới nhất" : "Watch latest"}
+                      </button>
+                      <a
+                        href={ch.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => soundFx.playClick()}
+                        className="btn btn-ghost h-10 px-3.5 text-xs"
+                      >
+                        <Youtube className="h-3.5 w-3.5 text-[#ff4d6d]" />
+                        {vi ? "Kênh YouTube" : "Channel"}
+                      </a>
+                      {relatedProject && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            soundFx.playClick();
+                            setActive(relatedProject);
+                          }}
+                          className="btn btn-ghost ml-auto h-10 px-3.5 text-xs"
+                        >
+                          {vi ? "Pipeline" : "Pipeline"}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
       </div>
 
-      <LayoutGroup>
-        <div role="tablist" aria-label={lang === "vi" ? "Lọc dự án" : "Filter projects"} className="mb-8 flex flex-wrap gap-1.5">
-          {FILTERS.filter((f) => counts[f.id]).map((f) => {
-            const selected = filter === f.id;
-            return (
-              <button
-                key={f.id}
-                role="tab"
-                aria-selected={selected}
-                onClick={() => {
-                  setFilter(f.id);
-                  soundFx.playClick();
-                }}
-                className={`relative h-9 rounded-full px-4 text-sm font-medium transition-colors ${
-                  selected ? "text-accent-ink" : "text-fg-2 hover:text-fg"
-                }`}
-              >
-                {selected && (
-                  <motion.span
-                    layoutId="project-filter"
-                    className="absolute inset-0 rounded-full bg-accent"
-                    transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                  />
-                )}
-                <span className="relative">
-                  {f[lang]} <span className="tabular opacity-60">{counts[f.id]}</span>
-                </span>
-              </button>
-            );
-          })}
+      {/* ACT 2: Engineering Projects Bento Grid */}
+      <div>
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <h3 className="font-display text-xl font-semibold tracking-tight text-fg">
+            {vi ? "Tất cả sản phẩm & hệ thống" : "Engineering Products & Systems"}
+          </h3>
+
+          <LayoutGroup>
+            <div
+              role="tablist"
+              aria-label={vi ? "Lọc dự án" : "Filter projects"}
+              className="inline-flex flex-wrap gap-1 rounded-2xl border border-line bg-surface p-1.5"
+            >
+              {FILTERS.filter((f) => counts[f.id]).map((f) => {
+                const selected = filter === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => {
+                      setFilter(f.id);
+                      soundFx.playClick();
+                    }}
+                    className={`relative h-8 rounded-xl px-3.5 text-xs font-medium transition-colors sm:text-[13px] ${
+                      selected ? "text-accent-ink" : "text-fg-2 hover:text-fg"
+                    }`}
+                  >
+                    {selected && (
+                      <motion.span
+                        layoutId="project-filter"
+                        className="absolute inset-0 rounded-xl bg-accent"
+                        transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                      />
+                    )}
+                    <span className="relative">
+                      {f[lang]} <span className="tabular opacity-65">{counts[f.id]}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </LayoutGroup>
         </div>
 
-        <motion.ul layout className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {list.map((p, i) => (
-              <ProjectCard key={p.id} project={p} index={filter === "all" ? i : 99} onOpen={() => setActive(p)} />
-            ))}
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <AnimatePresence mode="popLayout">
+            {list.map((p, i) =>
+              filter === "all" && p.featured && i < 2 ? (
+                <FlagshipProjectCard key={p.id} project={p} onOpen={() => setActive(p)} />
+              ) : (
+                <ProjectCard key={p.id} project={p} onOpen={() => setActive(p)} />
+              )
+            )}
           </AnimatePresence>
-        </motion.ul>
-      </LayoutGroup>
+        </ul>
+      </div>
 
       <ProjectDetailModal project={active} onClose={() => setActive(null)} />
 
+      {/* Theater Popup Modal for Long-Form YouTube Video */}
       <Dialog
         open={!!videoModal}
         onClose={() => setVideoModal(null)}
         labelledBy="yt-video-modal-title"
-        className="flex max-h-[92dvh] max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-line-strong bg-surface sm:rounded-3xl"
+        className="flex max-h-[92dvh] max-w-5xl flex-col overflow-hidden rounded-t-3xl border border-line-strong bg-surface shadow-[0_40px_100px_rgba(0,0,0,0.85)] sm:rounded-3xl"
       >
         {videoModal && (
           <>
             <header className="flex items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-6">
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-line-strong bg-surface-2">
+              <div className="flex min-w-0 items-center gap-3.5">
+                <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border border-line-strong bg-surface-2">
                   <Image
                     src={videoModal.channel.logo}
                     alt={videoModal.channel.name}
                     fill
-                    sizes="36px"
+                    sizes="40px"
                     className="object-cover"
                   />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] text-muted">
+                  <p className="font-mono text-[11px] text-accent">
                     {videoModal.channel.name} · {videoModal.channel.handle}
                   </p>
                   <h3 id="yt-video-modal-title" className="truncate font-display text-base font-semibold text-fg sm:text-lg">
@@ -369,7 +563,7 @@ export function Projects() {
                   setVideoModal(null);
                 }}
                 className="icon-btn shrink-0"
-                aria-label={lang === "vi" ? "Đóng video" : "Close video"}
+                aria-label={vi ? "Đóng video" : "Close video"}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -387,19 +581,30 @@ export function Projects() {
               </div>
             </div>
 
-            <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3.5 sm:px-6">
+            <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface-2/60 px-5 py-3.5 sm:px-6">
               <span className="font-mono text-xs text-muted">
                 {formatPublishedDate(videoModal.video.publishedAt, lang) || videoModal.channel.niche[lang]}
               </span>
-              <a
-                href={`https://www.youtube.com/watch?v=${videoModal.video.videoId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary h-9 px-3.5 text-xs"
-              >
-                <ExternalLink className="h-3.5 w-3.5" />
-                {lang === "vi" ? "Mở trên YouTube" : "Watch on YouTube"}
-              </a>
+              <div className="flex items-center gap-2">
+                <a
+                  href={videoModal.channel.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost h-9 px-3.5 text-xs"
+                >
+                  <Youtube className="h-3.5 w-3.5 text-[#ff4d6d]" />
+                  {vi ? "Trang kênh" : "Channel"}
+                </a>
+                <a
+                  href={`https://www.youtube.com/watch?v=${videoModal.video.videoId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary h-9 px-3.5 text-xs"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  {vi ? "Mở trên YouTube" : "Watch on YouTube"}
+                </a>
+              </div>
             </footer>
           </>
         )}
